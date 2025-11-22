@@ -1,0 +1,161 @@
+{
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^u-(.*)": "uview-ui/components/u-$1/u-$1.vue"
+    }
+  },
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "首页"
+      }
+    },
+    {
+      "path": "pages/questionnaire/questionnaire",
+      "style": {
+        "navigationBarTitleText": "调查问卷"
+      }
+    },
+    {
+      "path": "pages/food/food",
+      "style": {
+        "navigationBarTitleText": "美食推荐"
+      }
+    },
+    {
+      "path": "pages/food-detail/food-detail",
+      "style": {
+        "navigationBarTitleText": "餐厅详情"
+      }
+    },
+    {
+      "path": "pages/find-partner/find-partner",
+      "style": {
+        "navigationBarTitleText": "寻找饭搭子"
+      }
+    },
+    {
+      "path": "pages/match-partner/match-partner",
+      "style": {
+        "navigationBarTitleText": "匹配饭搭子"
+      }
+    },
+    {
+      "path": "pages/match-success/match-success",
+      "style": {
+        "navigationBarTitleText": "匹配成功"
+      }
+    },
+    {
+      "path": "pages/location/location",
+      "style": {
+        "navigationBarTitleText": "会面定位"
+      }
+    },
+    {
+      "path": "pages/schedule/schedule",
+      "style": {
+        "navigationBarTitleText": "课程表/日程表"
+      }
+    },
+    {
+      "path": "pages/profile/profile",
+      "style": {
+        "navigationBarTitleText": "个人中心"
+      }
+    },
+    {
+      "path": "pages/admin/login",
+      "style": {
+        "navigationBarTitleText": "管理端登录"
+      }
+    },
+    {
+      "path": "pages/admin/dashboard",
+      "style": {
+        "navigationBarTitleText": "管理后台"
+      }
+    },
+    {
+      "path": "pages/admin/user-audit",
+      "style": {
+        "navigationBarTitleText": "用户审核"
+      }
+    },
+    {
+      "path": "pages/admin/restaurant-manage",
+      "style": {
+        "navigationBarTitleText": "餐厅管理"
+      }
+    },
+    {
+      "path": "pages/admin/system-manage",
+      "style": {
+        "navigationBarTitleText": "系统管理"
+      }
+    },
+    {
+      "path": "pages/find-partner/publish",
+      "style": {
+        "navigationBarTitleText": "发布寻找饭搭子"
+      }
+    },
+    {
+      "path": "pages/find-partner/detail",
+      "style": {
+        "navigationBarTitleText": "饭搭子详情"
+      }
+    },
+    {
+      "path": "pages/schedule/edit",
+      "style": {
+        "navigationBarTitleText": "编辑课程表"
+      }
+    },
+    {
+      "path": "pages/profile/edit",
+      "style": {
+        "navigationBarTitleText": "编辑资料"
+      }
+    },
+    {
+      "path": "pages/admin/restaurant-edit",
+      "style": {
+        "navigationBarTitleText": "编辑餐厅"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "饭搭子小程序",
+    "navigationBarBackgroundColor": "#FF6B6B",
+    "backgroundColor": "#F8F8F8"
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#FF6B6B",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/food/food",
+        "text": "美食推荐"
+      },
+      {
+        "pagePath": "pages/find-partner/find-partner",
+        "text": "找搭子"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  }
+}
+

@@ -1,0 +1,29 @@
+// 备选方案：如果上面的配置不行，可以尝试这个
+import { defineConfig } from 'vite'
+import path from 'path'
+import { fileURLToPath } from 'url'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+
+export default defineConfig({
+  plugins: [
+    // 直接使用 require（如果支持）
+    require('@dcloudio/vite-plugin-uni').default()
+  ],
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './'),
+      '@/api': path.resolve(__dirname, './api'),
+      '@/utils': path.resolve(__dirname, './utils'),
+      '@/config': path.resolve(__dirname, './config'),
+      '@/components': path.resolve(__dirname, './components'),
+      '@/pages': path.resolve(__dirname, './pages'),
+      '@/static': path.resolve(__dirname, './static')
+    }
+  },
+  server: {
+    port: 3000,
+    open: false
+  }
+})
+

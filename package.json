@@ -1,0 +1,29 @@
+{
+  "name": "wechat-miniprogram",
+  "version": "1.0.0",
+  "description": "基于uni-app和Vue 3开发的微信小程序",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "dev": "npm run dev:mp-weixin",
+    "dev:mp-weixin": "vite",
+    "build": "npm run build:mp-weixin",
+    "build:mp-weixin": "vite build"
+  },
+  "keywords": [
+    "uni-app",
+    "vue3",
+    "微信小程序"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "vue": "^3.2.47"
+  },
+  "devDependencies": {
+    "@dcloudio/vite-plugin-uni": "^3.0.0-alpha-4080620251107001",
+    "@dcloudio/types": "^3.4.8",
+    "vite": "^5.2.8"
+  }
+}
+
