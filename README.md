@@ -1,36 +1,65 @@
-# 微信小程序项目（本地开发版）
+# 饭搭子小程序
 
-基于 uni-app 和 Vue 3 开发的微信小程序框架，**仅用于本地开发，不上线**。
+一个基于 uni-app 和 Vue 3 开发的微信小程序，帮助用户找到合适的饭搭子，实现智能匹配和美食推荐。
+
+## 项目简介
+
+**饭搭子小程序**是一款可爱的微信小程序，采用粉色系渐变设计风格，提供友好的用户体验，让寻找饭友变得简单有趣。
 
 ## 技术栈
 
 - **框架**: uni-app
-- **Vue版本**: Vue 3
-- **开发语言**: JavaScript/TypeScript
+- **Vue版本**: Vue 3 (Composition API)
+- **开发语言**: JavaScript
 - **样式**: SCSS
-- **数据库**: 本地数据库（MySQL/MongoDB/SQLite等）
+- **构建工具**: Vite
 
 ## 项目结构
 
 ```
-├── api/                # API接口目录
-│   └── example.js     # API接口示例
-├── config/             # 配置文件目录
-│   └── database.js    # 数据库配置
-├── pages/              # 页面目录
-│   └── index/         # 首页
-├── utils/              # 工具函数目录
-│   ├── request.js     # 网络请求工具
-│   ├── storage.js     # 本地存储工具
-│   └── common.js      # 通用工具函数
-├── components/         # 组件目录
-├── static/            # 静态资源目录
-├── App.vue            # 应用入口文件
-├── main.js            # 入口文件
-├── manifest.json      # 应用配置文件
-├── pages.json         # 页面路由配置
-└── uni.scss          # 全局样式变量
+├── api/                    # API接口目录
+│   ├── admin.js           # 管理端接口
+│   ├── location.js        # 定位相关接口
+│   ├── match.js           # 匹配相关接口
+│   ├── partner.js         # 饭搭子相关接口
+│   ├── questionnaire.js   # 问卷相关接口
+│   ├── restaurant.js     # 餐厅相关接口
+│   └── schedule.js       # 课程表相关接口
+├── components/            # 组件目录
+├── config/                # 配置文件目录
+│   └── database.js       # 数据库配置
+├── pages/                 # 页面目录
+│   ├── admin/            # 管理端页面
+│   ├── find-partner/     # 寻找饭搭子页面
+│   ├── food/             # 美食推荐页面
+│   ├── index/            # 首页
+│   ├── location/         # 定位页面
+│   ├── match-partner/    # 匹配饭搭子页面
+│   ├── profile/          # 个人中心页面
+│   ├── questionnaire/    # 问卷页面
+│   └── schedule/         # 课程表页面
+├── static/               # 静态资源目录
+├── utils/                # 工具函数目录
+│   ├── request.js        # 网络请求封装
+│   ├── storage.js        # 本地存储封装
+│   └── common.js         # 通用工具函数
+├── App.vue               # 应用入口文件
+├── main.js               # 入口文件
+├── manifest.json        # 应用配置文件
+├── pages.json            # 页面路由配置
+└── uni.scss             # 全局样式变量
 ```
+
+## 核心功能
+
+- 🍽️ **寻找饭搭子** - 浏览和发布寻找饭搭子信息
+- 💫 **智能匹配** - 根据偏好和时间智能匹配饭搭子
+- 🍜 **美食推荐** - 浏览餐厅列表和详情
+- 📋 **调查问卷** - 填写个人偏好设置
+- 📅 **课程表管理** - 导入课程表，智能分析空闲时间
+- 📍 **会面定位** - 实时位置共享和导航
+- 👤 **个人中心** - 个人信息和设置管理
+- 🔐 **管理后台** - 用户审核、餐厅管理、系统管理
 
 ## 快速开始
 
@@ -42,39 +71,22 @@ npm install
 yarn install
 ```
 
-### 2. 配置本地开发环境
+### 2. 配置开发环境
 
-#### 2.1 配置小程序 AppID（可选）
+#### 配置小程序 AppID
 
-由于是本地开发，可以不填写真实的 AppID，使用测试号即可。在 `manifest.json` 中：
+在 `manifest.json` 中配置：
 
 ```json
 "mp-weixin": {
-  "appid": ""  // 留空或使用测试号
+  "appid": "",  // 留空或使用测试号
+  "urlCheck": false  // 本地开发设置为false
 }
 ```
 
-**注意**: `urlCheck` 已设置为 `false`，允许本地开发时访问本地服务器。
+#### 配置API服务地址
 
-#### 2.2 配置数据库连接
-
-在 `config/database.js` 文件中配置你的数据库连接信息：
-
-```javascript
-export const dbConfig = {
-  mysql: {
-    host: 'localhost',
-    port: 3306,
-    user: 'root',
-    password: 'your_password',
-    database: 'your_database_name'
-  }
-}
-```
-
-#### 2.3 配置API服务地址
-
-在 `utils/request.js` 文件中修改本地后端服务地址：
+在 `utils/request.js` 中修改：
 
 ```javascript
 const BASE_URL = 'http://localhost:3000/api' // 修改为你的后端服务地址
@@ -94,77 +106,18 @@ const BASE_URL = 'http://localhost:3000/api' // 修改为你的后端服务地�
 1. 使用 HBuilderX 打开项目文件夹
 2. 点击运行 -> 运行到小程序模拟器 -> 微信开发者工具
 
-### 4. 后端服务
+## 设计特色
 
-确保你的后端服务已启动，并且：
+- **可爱活泼的设计风格** - 粉色系渐变主题
+- **丰富的动画效果** - bounce、sparkle、pulse等
+- **友好的用户体验** - 简洁直观的界面布局
+- **Emoji装饰** - 增加趣味性和亲和力
 
-- 后端服务运行在配置的地址（如 `http://localhost:3000`）
-- 已配置好数据库连接
-- API接口已实现（参考 `api/example.js` 中的示例）
+## 文档
 
-## 工具函数使用
-
-### 网络请求
-
-```javascript
-import { get, post } from '@/utils/request'
-
-// GET请求
-const data = await get('/api/list', { page: 1, size: 10 })
-
-// POST请求
-const result = await post('/api/create', { name: 'test' })
-```
-
-### 本地存储
-
-```javascript
-import { setStorage, getStorage, setUserInfo, getUserInfo } from '@/utils/storage'
-
-// 存储数据
-setStorage('key', 'value')
-setUserInfo({ id: 1, name: 'test' })
-
-// 读取数据
-const value = getStorage('key')
-const userInfo = getUserInfo()
-```
-
-### 通用工具
-
-```javascript
-import { formatDate, showLoading, showSuccess } from '@/utils/common'
-
-// 格式化日期
-const dateStr = formatDate(new Date(), 'YYYY-MM-DD')
-
-// 显示加载提示
-showLoading('加载中...')
-showSuccess('操作成功')
-```
-
-## API接口开发
-
-在 `api/` 目录下创建接口文件，参考 `api/example.js`：
-
-```javascript
-import { get, post } from '@/utils/request'
-
-export const getList = (params) => {
-  return get('/list', params)
-}
-```
-
-在页面中使用：
-
-```javascript
-import { getList } from '@/api/example'
-
-const loadData = async () => {
-  const result = await getList({ page: 1 })
-  console.log(result)
-}
-```
+- [小程序说明文档](./小程序说明文档.md) - 完整的功能说明和使用指南
+- [Git上传操作指南](./Git上传操作指南.md) - Git操作说明
+- [项目功能说明](./项目功能说明.md) - 功能模块说明
 
 ## 开发规范
 
@@ -173,11 +126,6 @@ const loadData = async () => {
 1. 在 `pages` 目录下创建页面文件夹
 2. 在 `pages.json` 中注册页面路由
 3. 使用 Vue 3 Composition API 编写页面逻辑
-
-### 组件使用
-
-- 组件放在 `components` 目录
-- 使用 `easycom` 自动导入（已在 `pages.json` 中配置）
 
 ### 样式规范
 
@@ -190,6 +138,7 @@ const loadData = async () => {
 1. 微信小程序有包大小限制，注意控制项目体积
 2. 部分 Vue 语法在小程序中不支持，请参考 uni-app 文档
 3. 使用 `uni.xxx` API 替代浏览器原生 API
+4. 定位功能需要在小程序中配置位置权限
 
 ## 参考文档
 
@@ -200,4 +149,3 @@ const loadData = async () => {
 ## License
 
 MIT
-
